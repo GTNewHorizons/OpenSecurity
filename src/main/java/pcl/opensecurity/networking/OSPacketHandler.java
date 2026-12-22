@@ -1,5 +1,6 @@
 package pcl.opensecurity.networking;
 
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.tileentity.TileEntity;
 
 import cpw.mods.fml.common.network.ByteBufUtils;
@@ -47,8 +48,12 @@ public class OSPacketHandler implements IMessage {
 
         @Override
         public IMessage onMessage(OSPacketHandler message, MessageContext ctx) {
-            TileEntity te = ctx.getServerHandler().playerEntity.getEntityWorld()
-                    .getTileEntity(message.x, message.y, message.z);
+            EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+            if (message.side < 0 || message.side > 5
+                    || player.getDistanceSq(message.x + 0.5, message.y + 0.5, message.z + 0.5) > 64) {
+                return null;
+            }
+            TileEntity te = player.getEntityWorld().getTileEntity(message.x, message.y, message.z);
             boolean isEnabled;
             int side = message.side;
             if (message.isEnabled == 1) isEnabled = true;
