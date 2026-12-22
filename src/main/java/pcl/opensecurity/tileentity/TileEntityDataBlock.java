@@ -4,6 +4,7 @@
 package pcl.opensecurity.tileentity;
 
 import java.util.zip.DeflaterOutputStream;
+import java.util.zip.Inflater;
 import java.util.zip.InflaterOutputStream;
 
 import net.minecraft.nbt.NBTTagCompound;
@@ -167,11 +168,23 @@ public class TileEntityDataBlock extends TileEntityMachineBase implements Enviro
             doc = "function(data:string):string -- Applies inflate decompression to the data.")
     public Object[] inflate(Context context, Arguments args) throws Exception {
         byte[] data = checkLimits(context, args, Settings.get().dataCardComplex());
-        ByteArrayOutputStream baos = new ByteArrayOutputStream(512);
-        InflaterOutputStream inos = new InflaterOutputStream(baos);
-        inos.write(data);
-        inos.finish();
-        inos.close();
+        final int limit = Settings.get().dataCardHardLimit();
+        ByteArrayOutputStream baos = new ByteArrayOutputStream(512) {
+
+            @Override
+            public void write(byte[] b, int off, int len) {
+                if (size() + len > limit) throw new IllegalArgumentException("data size limit exceeded");
+                super.write(b, off, len);
+            }
+        };
+        Inflater inflater = new Inflater();
+        try {
+            InflaterOutputStream inos = new InflaterOutputStream(baos, inflater);
+            inos.write(data);
+            inos.finish();
+        } finally {
+            inflater.end();
+        }
         return new Object[] { baos.toByteArray() };
     }
 

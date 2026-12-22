@@ -56,27 +56,27 @@ public class KVMGUI extends GuiContainer {
         switch (button.id) {
             case 0:
                 // bottom
-                OpenSecurity.network.sendToServer(new OSPacketHandler(0, te.xCoord, te.yCoord, te.zCoord, 1));
+                OpenSecurity.network.sendToServer(new OSPacketHandler(0));
                 break;
             case 1:
                 // top
-                OpenSecurity.network.sendToServer(new OSPacketHandler(1, te.xCoord, te.yCoord, te.zCoord, 1));
+                OpenSecurity.network.sendToServer(new OSPacketHandler(1));
                 break;
             case 2:
                 // back
-                OpenSecurity.network.sendToServer(new OSPacketHandler(2, te.xCoord, te.yCoord, te.zCoord, 1));
+                OpenSecurity.network.sendToServer(new OSPacketHandler(2));
                 break;
             case 3:
                 // front
-                OpenSecurity.network.sendToServer(new OSPacketHandler(3, te.xCoord, te.yCoord, te.zCoord, 1));
+                OpenSecurity.network.sendToServer(new OSPacketHandler(3));
                 break;
             case 4:
                 // right
-                OpenSecurity.network.sendToServer(new OSPacketHandler(4, te.xCoord, te.yCoord, te.zCoord, 1));
+                OpenSecurity.network.sendToServer(new OSPacketHandler(4));
                 break;
             case 5:
                 // left
-                OpenSecurity.network.sendToServer(new OSPacketHandler(5, te.xCoord, te.yCoord, te.zCoord, 1));
+                OpenSecurity.network.sendToServer(new OSPacketHandler(5));
                 break;
             case 6:
                 this.mc.thePlayer.closeScreen();

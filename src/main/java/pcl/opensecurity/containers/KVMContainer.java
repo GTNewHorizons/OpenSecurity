@@ -15,6 +15,10 @@ public class KVMContainer extends Container {
         // TODO Auto-generated constructor stub
     }
 
+    public TileEntityKVM getTileEntity() {
+        return tileEntity;
+    }
+
     @Override
     public boolean canInteractWith(EntityPlayer player) {
         if (player == null) {
